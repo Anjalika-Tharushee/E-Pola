@@ -3051,7 +3051,13 @@ body {
 }
 
 .product-image {
-  height: 185px;
+  height: 220px;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0, #f1f7f3 68%, #e8f1eb 100%);
+}
+
+.product-image img {
+  padding: 14px;
+  object-fit: contain;
 }
 
 .product-info {
@@ -3069,5 +3075,16 @@ body {
 }
 
 .category-card {
-  min-height: 190px;
+  min-height: 220px;
+  box-shadow: 0 8px 22px rgb(23 58 43 / 9%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgb(23 58 43 / 16%);
+}
+
+.category-card img {
+  filter: saturate(1.08);
 }
