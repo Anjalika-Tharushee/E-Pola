@@ -45,6 +45,7 @@
       </header>
 
       <main class="container main-content app-content">
+        <p class="form-message is-error" data-api-error role="alert" hidden></p>
         <section class="page-view is-active" data-view="home" id="home">
           <section class="hero">
             <div class="hero-copy">
@@ -119,7 +120,7 @@
                 <h3>Save your picks</h3>
                 <p>Keep products in your cart or wishlist while you browse.</p>
               </article>
-              <p class="demo-notice">This website is a student demo. Product details and prices are examples; orders are saved only in your browser.</p>
+              <p class="demo-notice">This is a student demo with sample catalog data. Use test details only; accounts and orders are saved in the local database.</p>
             </div>
           </section>
 
@@ -155,7 +156,7 @@
               <div class="filter-heading"><h2>Filters</h2><button type="button" class="text-button" data-clear-filters>Clear all</button></div>
               <label class="filter-label" for="category-filter">Category</label>
               <select id="category-filter" data-category-filter>
-                <option value="">All devices</option><option value="Phones">Phones</option><option value="Computers">Computers</option><option value="Home electronics">Home electronics</option>
+                <option value="">All devices</option><option value="Phones">Phones</option><option value="Computers">Computers</option><option value="Home electronics">Home electronics</option><option value="Accessories">Accessories</option><option value="Audio">Audio</option><option value="Other">Other</option>
               </select>
               <label class="filter-label" for="sort-filter">Sort by</label>
               <select id="sort-filter" data-sort-filter>
@@ -215,7 +216,7 @@
               <button class="button button-primary auth-submit" type="submit">Sign in</button>
             </form>
             <p class="auth-switch">New here? <a href="#register">Create an account</a></p>
-            <p class="demo-notice">Demo only: account information stays in this browser and is not suitable for real passwords.</p>
+            <p class="demo-notice">Demo only: use test details. Passwords are hashed by the server.</p>
           </section>
           <aside class="auth-aside"><span class="eyebrow">ePola customer account</span><h2>Good tech.<br />Good choices.</h2><p>Save devices to your wishlist and keep your shopping cart on this device.</p><a class="text-link" href="#shop">Explore devices <span aria-hidden="true">↗</span></a></aside>
         </section>
@@ -234,7 +235,7 @@
               <button class="button button-primary auth-submit" type="submit">Create account</button>
             </form>
             <p class="auth-switch">Already have an account? <a href="#login">Sign in</a></p>
-            <p class="demo-notice">Demo only: account information stays in this browser and is not suitable for real passwords.</p>
+            <p class="demo-notice">Demo only: use test details. Passwords are hashed by the server.</p>
           </section>
           <aside class="auth-aside"><span class="eyebrow">A better way to shop</span><h2>Your picks.<br />All in one place.</h2><p>Keep track of devices you like and find them easily next time.</p><a class="text-link" href="#shop">Browse the collection <span aria-hidden="true">↗</span></a></aside>
         </section>

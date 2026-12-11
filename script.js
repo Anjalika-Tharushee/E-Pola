@@ -1,410 +1,78 @@
-const products = [
+let products = [];
+const THEME_KEY = "epola-theme-v1";
+let cartItems = [];
+let wishlistItems = [];
+let orderRecords = [];
+let currentSession = null;
 
-
-  // ==================== PHONES (10) ====================
-  {
-    id: "pola-phone-pro",
-    name: "iPhone Pro",
-    category: "Phones",
-    price: 289900,
-    image: "assets/images/Apple17.jpg",
-    description: "A powerful smartphone with a pro camera system and all-day battery life.",
-    details: "Capture detailed photos and enjoy a vivid display.",
-    specs: ["Pro camera system", "All-day battery", "High-resolution display"],
-  },
-  {
-    id: "pola-samsung-galaxy-s",
-    name: "Samsung Galaxy S",
-    category: "Phones",
-    price: 245000,
-    image: "assets/images/Samsung25.jpg",
-    description: "A premium Samsung smartphone.",
-    details: "Enjoy powerful performance and an immersive display.",
-    specs: ["AMOLED display", "Advanced camera", "Fast charging"],
-  },
-  {
-    id: "pola-google-pixel",
-    name: "Google Pixel",
-    category: "Phones",
-    price: 198000,
-    image: "assets/images/Google-Pixel.jpg",
-    description: "A smart phone with excellent photography features.",
-    details: "Capture beautiful photos and enjoy a clean smartphone experience.",
-    specs: ["Smart camera", "OLED display", "Fast performance"],
-  },
-  {
-    id: "pola-redmi-note",
-    name: "Redmi Note",
-    category: "Phones",
-    price: 72500,
-    image: "assets/images/redmi.png",
-    description: "An affordable smartphone for everyday use.",
-    details: "Enjoy entertainment, communication and everyday applications.",
-    specs: ["Large display", "Long battery life", "Multiple cameras"],
-  },
-  {
-    id: "pola-samsung-galaxy-a",
-    name: "Samsung Galaxy A",
-    category: "Phones",
-    price: 95000,
-    image: "assets/images/Samsung_Galaxy.jpg",
-    description: "A versatile smartphone for everyday activities.",
-    details: "Stay connected with reliable performance and a stylish design.",
-    specs: ["Large display", "Quality camera", "Fast connectivity"],
-  },
-  {
-    id: "pola-iphone-se",
-    name: "iPhone SE",
-    category: "Phones",
-    price: 135000,
-    image: "assets/images/Apple_new.jpg",
-    description: "A compact Apple smartphone.",
-    details: "Enjoy a familiar Apple experience in a compact design.",
-    specs: ["Compact design", "Quality camera", "iOS experience"],
-  },
-  {
-    id: "pola-oneplus-phone",
-    name: "OnePlus Phone",
-    category: "Phones",
-    price: 165000,
-    image: "assets/images/oneplus.jpg",
-    description: "A fast smartphone with a modern design.",
-    details: "Enjoy responsive performance and smooth everyday use.",
-    specs: ["Fast processor", "High refresh rate display", "Fast charging"],
-  },
-  {
-    id: "pola-oppo-phone",
-    name: "OPPO Phone",
-    category: "Phones",
-    price: 89900,
-    image: "assets/images/oppo.png",
-    description: "A stylish smartphone for everyday use.",
-    details: "Take photos, browse and stay connected throughout the day.",
-    specs: ["Stylish design", "Multiple cameras", "Long battery life"],
-  },
-  {
-    id: "pola-vivo-phone",
-    name: "Vivo Phone",
-    category: "Phones",
-    price: 84500,
-    image: "assets/images/vivo.jpg",
-    description: "A modern smartphone with camera features.",
-    details: "Enjoy entertainment and everyday communication.",
-    specs: ["Camera features", "Large display", "Fast connectivity"],
-  },
-  {
-    id: "pola-infinix-phone",
-    name: "Infinix Phone",
-    category: "Phones",
-    price: 59900,
-    image: "assets/images/infinix.jpg",
-    description: "A budget-friendly smartphone.",
-    details: "A practical choice for browsing, messaging and entertainment.",
-    specs: ["Large display", "Everyday performance", "Long battery life"],
-  },
-
-  // ==================== COMPUTERS (10) ====================
-  {
-    id: "pola-air-laptop",
-    name: "MacBook Air",
-    category: "Computers",
-    price: 459900,
-    image: "assets/images/laptop.png",
-    description: "A slim, lightweight laptop for work, study, and creativity.",
-    details: "Take your everyday work anywhere with a lightweight design.",
-    specs: ["Lightweight design", "High-resolution display", "Fast storage"],
-  },
-  {
-    id: "pola-dell-inspiron",
-    name: "Dell Inspiron",
-    category: "Computers",
-    price: 235000,
-    image: "assets/images/dell.jpg",
-    description: "A versatile laptop for work and education.",
-    details: "Handle daily tasks, online learning and office applications.",
-    specs: ["Full HD display", "SSD storage", "Webcam"],
-  },
-  {
-    id: "pola-hp-pavilion",
-    name: "HP Pavilion",
-    category: "Computers",
-    price: 249000,
-    image: "assets/images/hp.jpg",
-    description: "A stylish laptop for productivity and entertainment.",
-    details: "Work, study and enjoy multimedia on a modern laptop.",
-    specs: ["Full HD display", "Modern processor", "SSD storage"],
-  },
-  {
-    id: "pola-lenovo-ideapad",
-    name: "Lenovo IdeaPad",
-    category: "Computers",
-    price: 199000,
-    image: "assets/images/leno.jpeg",
-    description: "A practical laptop for everyday computing.",
-    details: "Suitable for assignments, browsing and office work.",
-    specs: ["Portable design", "SSD storage", "Integrated webcam"],
-  },
-  {
-    id: "pola-asus-vivobook",
-    name: "ASUS VivoBook",
-    category: "Computers",
-    price: 219000,
-    image: "assets/images/ASuse.jpeg",
-    description: "A lightweight laptop for everyday productivity.",
-    details: "Enjoy a portable design for work and study.",
-    specs: ["Full HD display", "Portable design", "Fast storage"],
-  },
-  {
-    id: "pola-acer-aspire",
-    name: "Acer Aspire",
-    category: "Computers",
-    price: 185000,
-    image: "assets/images/Acer Aspire.jpeg",
-    description: "An affordable laptop for home and office use.",
-    details: "Complete everyday computing tasks with ease.",
-    specs: ["Full HD display", "SSD storage", "Wi-Fi connectivity"],
-  },
-  {
-    id: "pola-lenovo-thinkpad",
-    name: "Lenovo ThinkPad",
-    category: "Computers",
-    price: 285000,
-    image: "assets/images/leno1.jpeg",
-    description: "A business laptop designed for productivity.",
-    details: "Work efficiently with a professional laptop design.",
-    specs: ["Business design", "Comfortable keyboard", "SSD storage"],
-  },
-  {
-    id: "pola-hp-victus",
-    name: "HP Victus Gaming Laptop",
-    category: "Computers",
-    price: 365000,
-    image: "assets/images/hpgamming.jpeg",
-    description: "A gaming laptop for immersive entertainment.",
-    details: "Enjoy PC games and demanding applications.",
-    specs: ["Gaming graphics", "High refresh rate options", "Powerful processor"],
-  },
-  {
-    id: "pola-asus-rog",
-    name: "ASUS ROG Gaming Laptop",
-    category: "Computers",
-    price: 525000,
-    image: "assets/images/asusrog.jpeg",
-    description: "A performance-focused gaming laptop.",
-    details: "Designed for gaming and intensive computing tasks.",
-    specs: ["Gaming graphics", "Advanced cooling", "High-performance hardware"],
-  },
-  {
-    id: "pola-macbook-pro",
-    name: "MacBook Pro",
-    category: "Computers",
-    price: 649900,
-    image: "assets/images/mac.jpeg",
-    description: "A premium laptop for professional workflows.",
-    details: "Work on creative projects and demanding applications.",
-    specs: ["High-resolution display", "Powerful processor", "Fast storage"],
-  },
-
-  // ==================== HOME ELECTRONICS (10) ====================
-  {
-    id: "pola-smart-tv",
-    name: "Smart TV",
-    category: "Home electronics",
-    price: 189900,
-    image: "assets/images/television.png",
-    description: "Bring your favourite entertainment to the big screen.",
-    details: "Enjoy films, shows and connected entertainment features.",
-    specs: ["4K-ready display", "Streaming apps", "HDMI inputs"],
-  },
-  {
-    id: "pola-refrigerator",
-    name: "Refrigerator",
-    category: "Home electronics",
-    price: 245000,
-    image: "assets/images/ref.jpg",
-    description: "A modern refrigerator for your kitchen.",
-    details: "Keep food and beverages fresh at home.",
-    specs: ["Adjustable shelves", "Storage compartments", "Energy-saving features"],
-  },
-  {
-    id: "pola-washing-machine",
-    name: "Washing Machine",
-    category: "Home electronics",
-    price: 165000,
-    image: "assets/images/wm.jpg",
-    description: "A convenient washing machine for home laundry.",
-    details: "Manage laundry with practical washing programs.",
-    specs: ["Multiple wash programs", "Convenient controls", "Large drum"],
-  },
-  {
-    id: "pola-microwave",
-    name: "Microwave Oven",
-    category: "Home electronics",
-    price: 42500,
-    image: "assets/images/mo.jpg",
-    description: "A microwave oven for quick meal preparation.",
-    details: "Heat meals and prepare everyday dishes conveniently.",
-    specs: ["Multiple power levels", "Timer", "Easy-clean interior"],
-  },
-  {
-    id: "pola-air-conditioner",
-    name: "Air Conditioner",
-    category: "Home electronics",
-    price: 185000,
-    image: "assets/images/cool.jpg",
-    description: "An air conditioner for comfortable indoor spaces.",
-    details: "Cool your room and enjoy adjustable temperature settings.",
-    specs: ["Cooling modes", "Remote control", "Adjustable temperature"],
-  },
-  {
-    id: "pola-robot-vacuum",
-    name: "Robot Vacuum Cleaner",
-    category: "Home electronics",
-    price: 79900,
-    image: "assets/images/Vacuum.png",
-    description: "A robot vacuum for convenient floor cleaning.",
-    details: "Help maintain clean floors with automated cleaning.",
-    specs: ["Automatic cleaning", "Rechargeable battery", "Compact design"],
-  },
-  {
-    id: "pola-rice-cooker",
-    name: "Rice Cooker",
-    category: "Home electronics",
-    price: 18500,
-    image: "assets/images/Rice Cooker.png",
-    description: "A convenient rice cooker for everyday meals.",
-    details: "Cook rice easily with simple controls.",
-    specs: ["Cook and keep-warm modes", "Easy controls", "Removable pot"],
-  },
-  {
-    id: "pola-air-purifier",
-    name: "Air Purifier",
-    category: "Home electronics",
-    price: 54900,
-    image: "assets/images/air.png",
-    description: "An air purifier for indoor spaces.",
-    details: "Help filter airborne particles using a compatible filter.",
-    specs: ["Air filtration", "Multiple fan settings", "Filter replacement"],
-  },
-  {
-    id: "pola-bluetooth-speaker",
-    name: "Bluetooth Speaker",
-    category: "Home electronics",
-    price: 24900,
-    image: "assets/images/jbl.png",
-    description: "A portable speaker for music and entertainment.",
-    details: "Play music wirelessly from compatible devices.",
-    specs: ["Bluetooth connectivity", "Rechargeable battery", "Portable design"],
-  },
-  {
-    id: "pola-soundbar",
-    name: "Soundbar",
-    category: "Home electronics",
-    price: 69900,
-    image: "assets/images/sound.jpeg",
-    description: "A soundbar for enhanced home entertainment audio.",
-    details: "Improve your TV audio with a compact speaker system.",
-    specs: ["Enhanced TV audio", "Multiple connection options", "Compact design"],
-  },
-];
-
-
-// Load seller-created products into the existing product catalogue
-try {
-  const sellerProducts = JSON.parse(
-    localStorage.getItem("epola-seller-products-v1") || "[]"
-  );
-
-  if (Array.isArray(sellerProducts)) {
-    sellerProducts.forEach((product) => {
-      if (
-        product &&
-        typeof product.id === "string" &&
-        typeof product.name === "string" &&
-        Number(product.price) > 0 &&
-        !products.some((existing) => existing.id === product.id)
-      ) {
-        products.push({
-          id: product.id,
-          name: product.name,
-          category: product.category || "Other",
-          price: Number(product.price),
-          image: product.image || "assets/images/phones.png",
-          description: product.description || "",
-          details: product.description || "",
-          specs: [],
-          stock: Number(product.stock || 0),
-          sellerEmail: product.sellerEmail || ""
-        });
-      }
-    });
+async function apiRequest(path, options = {}) {
+  const headers = { ...options.headers };
+  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  const response = await fetch(`/api${path}`, {
+    ...options,
+    headers,
+    credentials: "same-origin",
+  });
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("The server returned an invalid response.");
   }
-} catch (error) {
-  console.error("Could not load seller products:", error);
+  if (!response.ok) throw new Error(payload.error || "The request could not be completed.");
+  return payload;
 }
 
-const CART_KEY = "pola-cart-v1";
-const WISHLIST_KEY = "pola-wishlist-v1";
-const USERS_KEY = "pola-users-v1";
-const SESSION_KEY = "pola-session-v1";
-const ORDERS_KEY = "pola-orders-v1";
-const THEME_KEY = "epola-theme-v1";
+function showApiError(error) {
+  const notice = document.querySelector("[data-api-error]");
+  if (!notice) return;
+  notice.textContent = error.message || "The server request failed.";
+  notice.hidden = false;
+}
 
-function readStoredArray(key) {
-  const value = localStorage.getItem(key);
-  if (value === null) return [];
-
-  const parsed = JSON.parse(value);
-  if (!Array.isArray(parsed)) {
-    throw new Error(`Saved data for "${key}" must be an array.`);
+function clearApiError() {
+  const notice = document.querySelector("[data-api-error]");
+  if (notice) {
+    notice.hidden = true;
+    notice.textContent = "";
   }
-  return parsed;
+}
+
+async function loadStoreData() {
+  const account = await apiRequest("/me");
+  const [catalog, cart, wishlist] = await Promise.all([
+    apiRequest("/products"),
+    apiRequest("/cart"),
+    apiRequest("/wishlist"),
+  ]);
+  products = catalog;
+  currentSession = account.user;
+  cartItems = cart.items;
+  wishlistItems = wishlist.items;
+  configureMaximumPriceFilter();
+  renderRoute();
+}
+
+async function refreshSavedItems() {
+  const [cart, wishlist] = await Promise.all([apiRequest("/cart"), apiRequest("/wishlist")]);
+  cartItems = cart.items;
+  wishlistItems = wishlist.items;
 }
 
 function getCart() {
-  return readStoredArray(CART_KEY).filter(
-    (item) =>
-      item &&
-      typeof item.id === "string" &&
-      Number.isInteger(item.quantity) &&
-      item.quantity > 0 &&
-      products.some((product) => product.id === item.id),
-  );
+  return cartItems;
 }
 
 function getWishlist() {
-  return [
-    ...new Set(
-      readStoredArray(WISHLIST_KEY).filter(
-        (id) => typeof id === "string" && products.some((product) => product.id === id),
-      ),
-    ),
-  ];
+  return wishlistItems.map((product) => product.id);
 }
 
 function getOrders() {
-  return readStoredArray(ORDERS_KEY);
-}
-
-function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-}
-
-function saveWishlist(wishlist) {
-  localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
-}
-
-function getUsers() {
-  return readStoredArray(USERS_KEY);
+  return orderRecords;
 }
 
 function getSession() {
-  const rawSession = localStorage.getItem(SESSION_KEY);
-  if (!rawSession) return null;
-  const session = JSON.parse(rawSession);
-  return session && typeof session.email === "string" && typeof session.name === "string"
-    ? session
-    : null;
+  return currentSession;
 }
 
 function formatPrice(price) {
@@ -440,24 +108,25 @@ function getCurrentView() {
 function productCard(product) {
   const inCart = getCart().some((item) => item.id === product.id);
   const inWishlist = getWishlist().includes(product.id);
+  const productName = escapeHtml(product.name);
 
   return `
     <article class="product-card">
-      <a class="product-image" href="#product/${encodeURIComponent(product.id)}" aria-label="View ${product.name} details">
-        <img src="${product.image}" alt="${product.name}" loading="lazy" />
-        <span class="product-category">${product.category}</span>
+      <a class="product-image" href="#product/${encodeURIComponent(product.id)}" aria-label="View ${productName} details">
+        <img src="${escapeHtml(product.image)}" alt="${productName}" loading="lazy" />
+        <span class="product-category">${escapeHtml(product.category)}</span>
       </a>
       <div class="product-info">
         <div>
-          <h3><a href="#product/${encodeURIComponent(product.id)}">${product.name}</a></h3>
-          <p>${product.description}</p>
+          <h3><a href="#product/${encodeURIComponent(product.id)}">${productName}</a></h3>
+          <p>${escapeHtml(product.description)}</p>
         </div>
         <strong class="product-price">${formatPrice(product.price)}</strong>
         <div class="product-actions">
           <button class="button button-primary" type="button" data-add-cart="${product.id}">
             ${inCart ? "Add another" : "Add to cart"}
           </button>
-          <button class="button button-secondary wishlist-toggle${inWishlist ? " is-saved" : ""}" type="button" data-toggle-wishlist="${product.id}" aria-label="${inWishlist ? "Remove" : "Save"} ${product.name} ${inWishlist ? "from" : "to"} wishlist" aria-pressed="${inWishlist}">
+          <button class="button button-secondary wishlist-toggle${inWishlist ? " is-saved" : ""}" type="button" data-toggle-wishlist="${escapeHtml(product.id)}" aria-label="${inWishlist ? "Remove" : "Save"} ${productName} ${inWishlist ? "from" : "to"} wishlist" aria-pressed="${inWishlist}">
             ${inWishlist ? "♥" : "♡"}
           </button>
         </div>
@@ -556,8 +225,20 @@ function renderProducts() {
   }
 
   document.querySelectorAll("[data-product-list]").forEach((container) => {
-    container.innerHTML = filtered.length
-      ? filtered.map((product) => productCard(product)).join("")
+    const isHomeFeatured = container.closest('[data-view="home"]');
+    let displayedProducts = filtered;
+    if (isHomeFeatured) {
+      const categoryCounts = new Map();
+      displayedProducts = filtered.filter((product) => {
+        const categoryCount = categoryCounts.get(product.category) || 0;
+        if (categoryCount >= 2) return false;
+        categoryCounts.set(product.category, categoryCount + 1);
+        return true;
+      }).slice(0, 6);
+    }
+
+    container.innerHTML = displayedProducts.length
+      ? displayedProducts.map((product) => productCard(product)).join("")
       : emptyState("No devices found", "Try another search or adjust your filters.", "Clear filters", "#shop");
   });
 }
@@ -588,10 +269,10 @@ function renderCart() {
       const product = products.find((entry) => entry.id === item.id);
       return `
         <article class="cart-item">
-          <a href="#product/${encodeURIComponent(product.id)}"><img src="${product.image}" alt="${product.name}" /></a>
+          <a href="#product/${encodeURIComponent(product.id)}"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" /></a>
           <div class="cart-item-info">
-            <span class="product-category">${product.category}</span>
-            <h2><a href="#product/${encodeURIComponent(product.id)}">${product.name}</a></h2>
+            <span class="product-category">${escapeHtml(product.category)}</span>
+            <h2><a href="#product/${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a></h2>
             <strong>${formatPrice(product.price)}</strong>
           </div>
           <div class="quantity-control" aria-label="Quantity for ${product.name}">
@@ -615,7 +296,7 @@ function renderCart() {
     <div class="summary-line"><span>Subtotal (${units} items)</span><strong>${formatPrice(total)}</strong></div>
     <div class="summary-line"><span>Delivery</span><span>Free</span></div>
     <div class="summary-total"><span>Total</span><strong>${formatPrice(total)}</strong></div>
-    <p class="storage-note">Your cart is saved in this browser.</p>
+    <p class="storage-note">Your cart is saved securely for this session.</p>
     <a class="button button-primary checkout-button" href="#checkout">Proceed to checkout</a>
   `;
 }
@@ -659,8 +340,8 @@ function renderCheckout() {
     const product = products.find((entry) => entry.id === item.id);
     return `
       <li class="checkout-item">
-        <img src="${product.image}" alt="" />
-        <span><strong>${product.name}</strong><small>Qty ${item.quantity}</small></span>
+        <img src="${escapeHtml(product.image)}" alt="" />
+        <span><strong>${escapeHtml(product.name)}</strong><small>Qty ${item.quantity}</small></span>
         <strong>${formatPrice(product.price * item.quantity)}</strong>
       </li>
     `;
@@ -684,8 +365,8 @@ function renderCheckout() {
           <p>Demo checkout only. No online payment is collected.</p>
         </fieldset>
         <p class="form-message" data-checkout-message role="status" aria-live="polite"></p>
-        <button class="button button-primary checkout-submit" type="submit">Place demo order</button>
-        <p class="demo-notice">Order details are saved only in this browser for demonstration.</p>
+        <button class="button button-primary checkout-submit" type="submit">Place order</button>
+        <p class="demo-notice">Payment is cash on delivery. This demo does not collect online payments.</p>
       </section>
     </form>
     <aside class="checkout-panel checkout-order-summary">
@@ -698,20 +379,28 @@ function renderCheckout() {
   `;
 }
 
-function renderOrderConfirmation() {
+async function renderOrderConfirmation() {
   const container = document.querySelector("[data-order-confirmation]");
   if (!container) return;
 
   const { orderId } = getCurrentView();
-  const order = getOrders().find((entry) => entry.id === orderId);
+  if (!orderId) return;
+  let order = getOrders().find((entry) => entry.id === orderId);
   if (!order) {
-    container.innerHTML = emptyState(
-      "Order not found",
-      "This order is not saved in this browser.",
-      "Return to shop",
-      "#shop",
-    );
-    return;
+    container.innerHTML = '<p class="storage-note">Loading order details…</p>';
+    try {
+      const response = await apiRequest(`/orders/${encodeURIComponent(orderId)}`);
+      order = response.order;
+      orderRecords = [order, ...orderRecords];
+    } catch (error) {
+      container.innerHTML = emptyState(
+        "Order not found",
+        error.message || "This order is not available for this account.",
+        "Return to shop",
+        "#shop",
+      );
+      return;
+    }
   }
 
   container.innerHTML = `
@@ -719,8 +408,8 @@ function renderOrderConfirmation() {
       <span class="confirmation-mark" aria-hidden="true">✓</span>
       <span class="eyebrow">Order received</span>
       <h1>Thank you, ${escapeHtml(order.customer.name)}.</h1>
-      <p>Your demo order <strong>${escapeHtml(order.id)}</strong> has been saved in this browser.</p>
-      <p>A confirmation would be sent to <strong>${escapeHtml(order.customer.email)}</strong> in a live store.</p>
+      <p>Your order <strong>${escapeHtml(order.id)}</strong> has been saved.</p>
+      <p>Order details are associated with <strong>${escapeHtml(order.customer.email)}</strong>.</p>
       <div class="checkout-panel confirmation-summary">
         <h2>Order summary</h2>
         <ul class="checkout-items">
@@ -736,7 +425,7 @@ function renderOrderConfirmation() {
   `;
 }
 
-function handleCheckout(form) {
+async function handleCheckout(form) {
   const cart = getCart();
   if (!cart.length) {
     showCheckoutMessage(form, "Your cart is empty. Add a device before placing an order.");
@@ -756,24 +445,13 @@ function handleCheckout(form) {
     showCheckoutMessage(form, "Enter a valid phone number using digits, spaces, and an optional leading +.");
     return false;
   }
-  const items = cart.map((item) => {
-    const product = products.find((entry) => entry.id === item.id);
-    return { id: product.id, name: product.name, price: product.price, quantity: item.quantity };
+  const response = await apiRequest("/orders", {
+    method: "POST",
+    body: JSON.stringify({ customer, paymentMethod: String(data.get("payment")) }),
   });
-  const order = {
-    id: `EP-${Date.now().toString(36).toUpperCase()}`,
-    createdAt: new Date().toISOString(),
-    customer,
-    paymentMethod: String(data.get("payment")),
-    items,
-    total: getCartTotal(cart),
-  };
-
-  const orders = getOrders();
-  orders.push(order);
-  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-  saveCart([]);
-  window.location.hash = `order-confirmation/${encodeURIComponent(order.id)}`;
+  orderRecords = [response.order, ...orderRecords];
+  cartItems = [];
+  window.location.hash = `order-confirmation/${encodeURIComponent(response.order.id)}`;
   return true;
 }
 
@@ -827,23 +505,35 @@ function renderProductDetail() {
   document.title = `${product.name} | ePola`;
   const saved = getWishlist().includes(product.id);
   container.innerHTML = `
-    <div class="detail-image"><img src="${product.image}" alt="${product.name}" /></div>
+    <div class="detail-image"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" /></div>
     <section class="detail-info">
-      <span class="product-category">${product.category}</span>
-      <h1>${product.name}</h1>
-      <p class="detail-description">${product.details}</p>
+      <span class="product-category">${escapeHtml(product.category)}</span>
+      <h1>${escapeHtml(product.name)}</h1>
+      <p class="detail-description">${escapeHtml(product.details)}</p>
       <strong class="detail-price">${formatPrice(product.price)}</strong>
       <div class="detail-actions">
-        <button class="button button-primary" type="button" data-add-cart="${product.id}">Add to cart</button>
-        <button class="button button-secondary wishlist-toggle${saved ? " is-saved" : ""}" type="button" data-toggle-wishlist="${product.id}" aria-pressed="${saved}">${saved ? "♥ Saved" : "♡ Save to wishlist"}</button>
+        <button class="button button-primary" type="button" data-add-cart="${escapeHtml(product.id)}">Add to cart</button>
+        <button class="button button-secondary wishlist-toggle${saved ? " is-saved" : ""}" type="button" data-toggle-wishlist="${escapeHtml(product.id)}" aria-pressed="${saved}">${saved ? "♥ Saved" : "♡ Save to wishlist"}</button>
       </div>
       <div class="spec-list">
         <h2>Highlights</h2>
-        <ul>${product.specs.map((spec) => `<li>${spec}</li>`).join("")}</ul>
+        <ul>${product.specs.map((spec) => `<li>${escapeHtml(spec)}</li>`).join("")}</ul>
       </div>
       <p class="demo-notice">Product information and prices are sample data for this demo.</p>
     </section>
   `;
+}
+
+function configureMaximumPriceFilter() {
+  const priceFilter = document.querySelector("[data-price-filter]");
+  const priceLabel = document.querySelector("[data-price-label]");
+  if (!priceFilter) return;
+  const currentMaximum = Number(priceFilter.max) || 500000;
+  const highestPrice = products.reduce((maximum, product) => Math.max(maximum, product.price), 0);
+  const maximum = Math.ceil(Math.max(currentMaximum, highestPrice) / 10000) * 10000;
+  priceFilter.max = String(maximum);
+  priceFilter.value = String(maximum);
+  if (priceLabel) priceLabel.textContent = formatPrice(maximum);
 }
 
 function renderCatalogControls() {
@@ -865,20 +555,6 @@ function showFormMessage(form, message, type = "error") {
   output.className = `form-message is-${type}`;
 }
 
-async function hashPassword(password, salt) {
-  if (!globalThis.crypto?.subtle) {
-    throw new Error("Secure password hashing is unavailable in this browser. Open the page in a recent Chrome version.");
-  }
-  const bytes = new TextEncoder().encode(`${salt}:${password}`);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-function createSalt() {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
 async function handleRegistration(form) {
   const data = new FormData(form);
   const name = String(data.get("name") || "").trim();
@@ -891,15 +567,12 @@ async function handleRegistration(form) {
   if (password.length < 8) return showFormMessage(form, "Your password must be at least 8 characters.");
   if (password !== confirmPassword) return showFormMessage(form, "The passwords do not match.");
 
-  const users = getUsers();
-  if (users.some((user) => user.email === email)) {
-    return showFormMessage(form, "An account with this email already exists. Sign in instead.");
-  }
-
-  const salt = createSalt();
-  users.push({ name, email, salt, passwordHash: await hashPassword(password, salt) });
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ name, email }));
+  const response = await apiRequest("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({ name, email, password }),
+  });
+  currentSession = response.user;
+  await refreshSavedItems();
   window.location.hash = "home?welcome=1";
 }
 
@@ -911,12 +584,12 @@ async function handleLogin(form) {
     return showFormMessage(form, "Enter a valid email and password (at least 8 characters).");
   }
 
-  const user = getUsers().find((entry) => entry.email === email);
-  if (!user || (await hashPassword(password, user.salt)) !== user.passwordHash) {
-    return showFormMessage(form, "Email or password is incorrect.");
-  }
-
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ name: user.name, email: user.email }));
+  const response = await apiRequest("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+  currentSession = response.user;
+  await refreshSavedItems();
   window.location.hash = "home?welcome=1";
 }
 
@@ -1052,41 +725,64 @@ function initThemeToggle() {
   });
 }
 
-document.addEventListener("click", (event) => {
+document.addEventListener("click", async (event) => {
   const signOutLink = event.target.closest("[data-sign-out]");
   if (signOutLink) {
     event.preventDefault();
-    localStorage.removeItem(SESSION_KEY);
-    updateAccountLinks();
-    window.location.hash = "home";
+    try {
+      await apiRequest("/auth/logout", { method: "POST" });
+      currentSession = null;
+      await refreshSavedItems();
+      clearApiError();
+      updateCounts();
+      updateAccountLinks();
+      renderRoute();
+      window.location.hash = "home";
+    } catch (error) {
+      showApiError(error);
+    }
     return;
   }
 
   const button = event.target.closest("button");
   if (!button) return;
 
-  if (button.dataset.addCart) {
-    const cart = getCart();
-    const item = cart.find((entry) => entry.id === button.dataset.addCart);
-    if (item) item.quantity += 1;
-    else cart.push({ id: button.dataset.addCart, quantity: 1 });
-    saveCart(cart);
-  } else if (button.dataset.toggleWishlist) {
-    const id = button.dataset.toggleWishlist;
-    const wishlist = getWishlist();
-    saveWishlist(wishlist.includes(id) ? wishlist.filter((item) => item !== id) : [...wishlist, id]);
-  } else if (button.dataset.removeCart) {
-    saveCart(getCart().filter((item) => item.id !== button.dataset.removeCart));
-  } else if (button.dataset.quantity) {
-    const change = Number(button.dataset.change);
-    const cart = getCart()
-      .map((item) =>
-        item.id === button.dataset.quantity ? { ...item, quantity: item.quantity + change } : item,
-      )
-      .filter((item) => item.quantity > 0);
-    saveCart(cart);
-  } else {
-    return;
+  try {
+    if (button.dataset.addCart) {
+      const response = await apiRequest("/cart/items", {
+        method: "POST",
+        body: JSON.stringify({ productId: button.dataset.addCart }),
+      });
+      cartItems = response.items;
+    } else if (button.dataset.toggleWishlist) {
+      const id = button.dataset.toggleWishlist;
+      const saved = getWishlist().includes(id);
+      const response = await apiRequest(`/wishlist/${encodeURIComponent(id)}`, {
+        method: saved ? "DELETE" : "POST",
+      });
+      wishlistItems = response.items;
+    } else if (button.dataset.removeCart) {
+      const response = await apiRequest(`/cart/items/${encodeURIComponent(button.dataset.removeCart)}`, {
+        method: "DELETE",
+      });
+      cartItems = response.items;
+    } else if (button.dataset.quantity) {
+      const item = getCart().find((entry) => entry.id === button.dataset.quantity);
+      if (!item) return;
+      const quantity = item.quantity + Number(button.dataset.change);
+      const response = quantity < 1
+        ? await apiRequest(`/cart/items/${encodeURIComponent(item.id)}`, { method: "DELETE" })
+        : await apiRequest(`/cart/items/${encodeURIComponent(item.id)}`, {
+          method: "PUT",
+          body: JSON.stringify({ quantity }),
+        });
+      cartItems = response.items;
+    } else {
+      return;
+    }
+    clearApiError();
+  } catch (error) {
+    showApiError(error);
   }
 
   updateCounts();
@@ -1098,7 +794,7 @@ document.addEventListener("click", (event) => {
   renderProductDetail();
 });
 
-document.addEventListener("submit", (event) => {
+document.addEventListener("submit", async (event) => {
   const form = event.target.closest("[data-checkout-form]");
   if (!form) return;
 
@@ -1113,10 +809,12 @@ document.addEventListener("submit", (event) => {
   const submitButton = form.querySelector("[type='submit']");
   submitButton.disabled = true;
   try {
-    if (!handleCheckout(form)) submitButton.disabled = false;
+    const saved = await handleCheckout(form);
+    if (!saved) submitButton.disabled = false;
+    else clearApiError();
   } catch (error) {
     submitButton.disabled = false;
-    showCheckoutMessage(form, `Could not save your order: ${error.message || "browser storage is unavailable."}`);
+    showCheckoutMessage(form, error.message || "Could not save your order.");
   }
 });
 
@@ -1124,4 +822,7 @@ initThemeToggle();
 initCatalog();
 initAuthForms();
 window.addEventListener("hashchange", renderRoute);
-renderRoute();
+loadStoreData().catch((error) => {
+  showApiError(error);
+  renderRoute();
+});

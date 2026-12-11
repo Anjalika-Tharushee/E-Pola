@@ -50,12 +50,12 @@
         </div>
         <div class="field">
           <label for="sellerPassword">Password</label>
-          <input id="sellerPassword" name="password" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+          <input id="sellerPassword" name="password" type="password" minlength="8" placeholder="Minimum 8 characters" required>
         </div>
         <button class="btn btn-primary full" id="authSubmit" type="submit">Sign In</button>
         <p id="authMessage" class="message" role="status"></p>
       </form>
-      <p class="demo-note">Student demo: accounts and data are stored in this browser only.</p>
+      <p class="demo-note">Student demo: use test details. Seller accounts and listings are saved in the local database.</p>
     </section>
 
     <section id="dashboardView" hidden>
@@ -158,7 +158,7 @@
             <div class="field full-width">
               <label for="productImage">Product Image</label>
               <input id="productImage" type="file" accept="image/png,image/jpeg,image/webp">
-              <small class="muted">PNG, JPG or WebP. Images are resized for this browser demo.</small>
+              <small class="muted">PNG, JPG or WebP. Images are resized before saving.</small>
               <img id="imagePreview" class="image-preview" alt="Product image preview" hidden>
             </div>
           </div>
