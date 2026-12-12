@@ -516,7 +516,7 @@ function createApp({ db = createDatabase(), secureCookies = process.env.NODE_ENV
     res.sendFile(path.join(ROOT, file));
   });
   app.use("/assets", express.static(path.join(ROOT, "assets"), { fallthrough: false, dotfiles: "deny" }));
-  app.get(["/style.css", "/seller.css", "/script.js", "/seller.js", "/hv.mp4"], (req, res) => {
+  app.get(["/style.css", "/seller.css", "/script.js", "/seller.js", "/catalog-data.js", "/hv.mp4"], (req, res) => {
     res.sendFile(path.join(ROOT, req.path.slice(1)));
   });
   app.use("/api", (req, res) => res.status(404).json({ error: "API endpoint not found." }));
@@ -535,7 +535,10 @@ function createApp({ db = createDatabase(), secureCookies = process.env.NODE_ENV
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   const app = createApp();
-  app.listen(port, () => console.log(`ePola server listening on http://localhost:${port}`));
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`ePola server listening on port ${port}`);
+    console.log(`Local: http://localhost:${port}`);
+  });
 }
 
 module.exports = { createApp };

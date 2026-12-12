@@ -39,16 +39,28 @@ function clearApiError() {
 }
 
 async function loadStoreData() {
-  const account = await apiRequest("/me");
-  const [catalog, cart, wishlist] = await Promise.all([
-    apiRequest("/products"),
-    apiRequest("/cart"),
-    apiRequest("/wishlist"),
-  ]);
-  products = catalog;
-  currentSession = account.user;
-  cartItems = cart.items;
-  wishlistItems = wishlist.items;
+  try {
+    const account = await apiRequest("/me");
+    const [catalog, cart, wishlist] = await Promise.all([
+      apiRequest("/products"),
+      apiRequest("/cart"),
+      apiRequest("/wishlist"),
+    ]);
+    products = catalog;
+    currentSession = account.user;
+    cartItems = cart.items;
+    wishlistItems = wishlist.items;
+  } catch (error) {
+    if (Array.isArray(window.EPOLA_CATALOG) && window.EPOLA_CATALOG.length) {
+      products = window.EPOLA_CATALOG;
+      currentSession = null;
+      cartItems = [];
+      wishlistItems = [];
+      clearApiError();
+    } else {
+      throw error;
+    }
+  }
   configureMaximumPriceFilter();
   renderRoute();
 }
