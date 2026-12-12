@@ -1,4 +1,4 @@
-let products = [];
+let products = Array.isArray(window.EPOLA_CATALOG) ? window.EPOLA_CATALOG : [];
 const THEME_KEY = "epola-theme-v1";
 let cartItems = [];
 let wishlistItems = [];
@@ -39,6 +39,11 @@ function clearApiError() {
 }
 
 async function loadStoreData() {
+  if (products.length) {
+    configureMaximumPriceFilter();
+    renderRoute();
+  }
+
   try {
     const account = await apiRequest("/me");
     const [catalog, cart, wishlist] = await Promise.all([
